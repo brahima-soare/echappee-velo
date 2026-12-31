@@ -98,6 +98,7 @@ label,.lab{display:block;font-weight:700;margin:14px 0 6px}input{font:inherit;fo
 #fLieu{display:flex;align-items:center}#fLieu input{flex:1}#cTrouve button{display:block;width:100%;text-align:left;background:#fff;border-radius:10px;margin:6px 0;padding:12px 14px;box-shadow:0 0 0 2px #cfd3cf}
 #cC{margin:12px 0;font-weight:700}#cBoite{position:relative}#cg{display:block;width:100%;height:52vh;min-height:280px;border-radius:12px;touch-action:none;cursor:crosshair}#cOut{position:absolute;right:6px;top:6px;display:flex;flex-direction:column}#cOut .ico{background:#fffdf6;box-shadow:0 1px 4px rgba(20,32,43,.4)}#cProfil svg{width:100%;height:70px;display:block}#cInfo{margin:8px 0}
 @media(max-width:700px),(max-height:560px){#plan{display:none}}
+#retrouver{margin:14px 0}#retrouver button{display:block;width:100%;min-height:64px;background:var(--yellow);border-radius:14px;font-size:21px;font-weight:700;margin-bottom:10px}#sauve{white-space:nowrap}
 #ecart{position:fixed;left:14px;top:134px;background:var(--ink);color:#fff;border-radius:10px;padding:8px 14px;font-weight:700}
 @media(max-width:1000px){#panP{top:76px}#panS{top:134px;left:auto;right:14px;transform:none;max-width:calc(100% - 28px)}}
 @media(max-width:700px){#ecart{top:200px}#panP{top:auto;bottom:250px;width:260px}#panS{top:250px}.choix{min-width:150px}}
@@ -130,9 +131,9 @@ label,.lab{display:block;font-weight:700;margin:14px 0 6px}input{font:inherit;fo
 <div id="msg" role="status" hidden></div>
 
 <div id="accueil"><div id="carte">
- <section id="vQui"><h1>Qui monte sur le vélo ?</h1><div id="gens"></div>
+ <section id="vQui"><h1>Qui monte sur le vélo ?</h1><div id="gens"></div><div id="retrouver" hidden><button class="fort" id="bRetr">Retrouver ma famille et mes balades</button><p class="petit">Choisissez votre dernière copie dans « Téléchargements » : un fichier dont le nom contient « echappee ».</p></div>
   <div id="famille"><div class="rang"><b>Défi famille : la route des Grandes Alpes, de Thonon à Nice</b><span id="famKm"></span></div><span class="jauge"><i id="famJ"></i></span><p id="famT"></p></div>
-  <div class="rang"><span class="petit">Les performances restent sur cette tablette.</span><span id="sauve"></span></div><input type="file" id="fic" hidden></section>
+  <div class="rang"><span class="petit" id="etatC"></span><span id="sauve"></span></div><input type="file" id="fic" hidden></section>
  <section id="vProfil" hidden><div class="rang"><span class="rang" id="pTete"><button class="ico" id="pRet" title="Changer de personne" aria-label="Changer de personne"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span id="pNom"></span></span><button class="ico" id="pMod" title="Modifier le profil" aria-label="Modifier le profil"><svg viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg></button></div>
   <div class="seg"><button id="oGo">Rouler</button><button id="oPerf">Mes performances</button></div>
   <div id="pGo"><div class="seg" id="genres" role="group" aria-label="Type de balade"><button data-g="libre">Balade libre</button><button data-g="parcours">Parcours</button><button data-g="route">Vraie route</button><button data-g="seance">Séance guidée</button><button data-g="video">Vidéo réelle</button></div>
@@ -363,7 +364,7 @@ try{const b=JSON.parse(localStorage.getItem(CLE));if(valide(b))base=b}catch(e){}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 /* el('p',{class:'x'},'texte',enfant) : les prénoms sont toujours posés comme du texte */
 function el(t,a,...c){const e=document.createElement(t);for(const k in a||{}){if(k==='clic')e.onclick=a[k];else if(k==='css')e.style.cssText=a[k];else e.setAttribute(k,a[k])}c.forEach(x=>x!==null&&x!==undefined&&e.append(x));return e}
-const ICO={stylo:'<path d="M4 20l1-5L16 4l4 4L9 19z"/>',poubelle:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',retour:'<path d="M15 5l-7 7 7 7"/>',plus:'<path d="M12 5v14M5 12h14"/>',copie:'<path d="M12 4v11M7 10l5 5 5-5M4 20h16"/>',photo:'<path d="M4 8h4l2-3h4l2 3h4v11H4z"/><circle cx="12" cy="13" r="3.5"/>',ouvrir:'<path d="M12 15V4M7 9l5-5 5 5M4 20h16"/>'};
+const ICO={stylo:'<path d="M4 20l1-5L16 4l4 4L9 19z"/>',poubelle:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',retour:'<path d="M15 5l-7 7 7 7"/>',plus:'<path d="M12 5v14M5 12h14"/>',copie:'<path d="M12 4v11M7 10l5 5 5-5M4 20h16"/>',photo:'<path d="M4 8h4l2-3h4l2 3h4v11H4z"/><circle cx="12" cy="13" r="3.5"/>',tour:'<path d="M19 12a7 7 0 1 1-2-5M20 4v5h-5"/>',ouvrir:'<path d="M12 15V4M7 9l5-5 5 5M4 20h16"/>'};
 function ico(n,titre,f){const b=el('button',{class:'ico',title:titre,'aria-label':titre,clic:f});b.innerHTML='<svg viewBox="0 0 24 24">'+ICO[n]+'</svg>';return b}
 const photoOk=x=>typeof x==='string'&&x.length<300000&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(x);
 const pastille=p=>{const c=COUL[p.c%COUL.length];return photoOk(p.photo)?el('span',{class:'past photo','aria-hidden':'true',css:'background:'+c+';border-color:'+c},el('img',{src:p.photo,alt:''})):el('span',{class:'past','aria-hidden':'true',css:'background:'+c},(p.nom[0]||'?').toUpperCase())};
@@ -388,7 +389,7 @@ function qui(){moi=null;const g=$('gens');g.textContent='';
  const km=som(vraies(base.balades),'m')/1000,tours=L.floor(km/PERIPLE),k=km-tours*PERIPLE;
  $('famille').hidden=!base.profils.length;$('famKm').textContent=nb(k,1)+' km sur '+PERIPLE;$('famJ').style.width=k/PERIPLE*100+'%';
  $('famT').textContent=(tours?'Déjà terminé '+tours+' fois. ':'')+'Cette semaine, vous avez pédalé '+duree(som(semaine(base.balades,0),'s'))+' tous ensemble.';
- vue('vQui')}
+ $('retrouver').hidden=!!base.profils.length;etatCopie();vue('vQui')}
 function profil(p){moi=p;const l=de(p),v=vraies(l),r=records(l),s=som(semaine(l,0),'s');
  $('pNom').textContent='';$('pNom').append(pastille(p),el('h1',{},p.nom));
  if(p.d!==undefined&&DECORS[p.d])choisir(p.d);
@@ -429,8 +430,14 @@ $('pRet').onclick=qui;$('pMod').onclick=()=>editer(moi);$('oGo').onclick=()=>ong
 for(const b of $('objs').children)b.onclick=()=>{objMin=+b.dataset.m;[...$('objs').children].forEach(x=>x.setAttribute('aria-pressed',x===b))};
 
 /* Sauvegarde : fichier à garder, et relecture qui complète sans rien effacer */
-$('sauve').append(ico('copie','Enregistrer une copie des performances',()=>{if(apercu)return dire("La copie dans un fichier n'est pas possible dans l'aperçu. Elle le sera dans la version en ligne.",6000);
- const d=new Date(),a=el('a',{href:URL.createObjectURL(new Blob([JSON.stringify(base)],{type:'application/json'})),download:'echappee-'+d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)+'.json'});a.click();dire('Copie enregistrée dans les téléchargements.',4000)}),ico('ouvrir','Reprendre une copie enregistrée',()=>$('fic').click()));
+/* Copie de secours : on compte les balades faites depuis la dernière */
+const copiees=()=>{try{return JSON.parse(localStorage.getItem(CLE+'.copie'))||[]}catch(e){return[]}},noterCopie=()=>{try{localStorage.setItem(CLE+'.copie',JSON.stringify(base.balades.map(b=>b.id)))}catch(e){}};
+function etatCopie(){const c=new Set(copiees()),n=base.balades.filter(b=>!c.has(b.id)).length;$('etatC').textContent=n?n+(n>1?' balades sans':' balade sans')+' copie de secours. Touchez la flèche vers le bas.':'Les performances restent sur cette tablette.';$('etatC').style.fontWeight=n>=3?'700':''}
+$('bRetr').onclick=()=>$('fic').click();
+/* Demande à Chrome de ne pas effacer les données quand la place manque */
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}
+$('sauve').append(ico('tour',"Mettre à jour l'application",()=>location.reload()),ico('copie','Enregistrer une copie des performances',()=>{if(apercu)return dire("La copie dans un fichier n'est pas possible dans l'aperçu. Elle le sera dans la version en ligne.",6000);
+ const d=new Date(),a=el('a',{href:URL.createObjectURL(new Blob([JSON.stringify(base)],{type:'application/json'})),download:'echappee-'+d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)+'.json'});a.click();noterCopie();etatCopie();dire('Copie enregistrée dans les téléchargements.',4000)}),ico('ouvrir','Reprendre une copie enregistrée',()=>$('fic').click()));
 /* Un profil du même prénom est complété, jamais doublé */
 function fusion(b){if(!valide(b))throw 0;let n=0;const vers={},cle=x=>String(x).trim().toLowerCase();
  b.profils.forEach(p=>{const x=p&&(base.profils.find(x=>x.id===p.id)||base.profils.find(x=>cle(x.nom)===cle(p.nom)));if(x){vers[p.id]=x.id;if(!x.photo&&photoOk(p.photo))x.photo=p.photo}else if(p&&p.id&&typeof p.nom==='string')base.profils.push({photo:photoOk(p.photo)?p.photo:'',id:String(p.id),nom:p.nom.slice(0,20),obj:+p.obj||60,c:L.abs(p.c|0)%COUL.length,d:p.d})});
