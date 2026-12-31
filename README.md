@@ -12,9 +12,11 @@ Application web pour vélo d'appartement : une route avance dans un paysage réa
 
 Les profils, photos, vidéos et performances restent sur l'appareil. Ce dépôt n'en contient aucun, et `.gitignore` écarte les fichiers de sauvegarde.
 
-Pour l'onglet « Vraie route », les lieux cherchés et les points touchés sur la carte sont envoyés à l'IGN pour calculer le tracé. Rien d'autre ne sort de l'appareil.
+Pour l'onglet « Vraie route », les lieux cherchés et les points touchés sur la carte sont envoyés à l'IGN pour calculer le tracé. 
 
 Données des routes : IGN, BD TOPO et RGE ALTI, licence ouverte Etalab 2.0.
+
+La sauvegarde en ligne est facultative. Elle envoie les profils sans photo, les balades et les vraies routes, chiffrés sur l'appareil (AES-GCM) avec un code familial que l'hébergeur ne reçoit jamais. Elle utilise Firestore : règles d'accès dans `firestore.rules`, identifiant du projet dans la constante `NUAGE`. Sans identifiant, elle est masquée.
 
 ## Mise en ligne
 

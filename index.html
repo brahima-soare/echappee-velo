@@ -98,7 +98,7 @@ label,.lab{display:block;font-weight:700;margin:14px 0 6px}input{font:inherit;fo
 #fLieu{display:flex;align-items:center}#fLieu input{flex:1}#cTrouve button{display:block;width:100%;text-align:left;background:#fff;border-radius:10px;margin:6px 0;padding:12px 14px;box-shadow:0 0 0 2px #cfd3cf}
 #cC{margin:12px 0;font-weight:700}#cBoite{position:relative}#cg{display:block;width:100%;height:52vh;min-height:280px;border-radius:12px;touch-action:none;cursor:crosshair}#cOut{position:absolute;right:6px;top:6px;display:flex;flex-direction:column}#cOut .ico{background:#fffdf6;box-shadow:0 1px 4px rgba(20,32,43,.4)}#cProfil svg{width:100%;height:70px;display:block}#cInfo{margin:8px 0}
 @media(max-width:700px),(max-height:560px){#plan{display:none}}
-#retrouver{margin:14px 0}#retrouver button{display:block;width:100%;min-height:64px;background:var(--yellow);border-radius:14px;font-size:21px;font-weight:700;margin-bottom:10px}#sauve{white-space:nowrap}
+#retrouver #bRetrC{background:#e4e9e6}#nCode{font-size:34px;letter-spacing:2px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}#nOeil[aria-pressed=true]{background:var(--yellow)}#fCode{margin-top:22px}#nMsg{font-weight:700;margin-top:14px}#retrouver{margin:14px 0}#retrouver button{display:block;width:100%;min-height:64px;background:var(--yellow);border-radius:14px;font-size:21px;font-weight:700;margin-bottom:10px}#sauve{white-space:nowrap}
 #ecart{position:fixed;left:14px;top:134px;background:var(--ink);color:#fff;border-radius:10px;padding:8px 14px;font-weight:700}
 @media(max-width:1000px){#panP{top:76px}#panS{top:134px;left:auto;right:14px;transform:none;max-width:calc(100% - 28px)}}
 @media(max-width:700px){#ecart{top:200px}#panP{top:auto;bottom:250px;width:260px}#panS{top:250px}.choix{min-width:150px}}
@@ -131,7 +131,7 @@ label,.lab{display:block;font-weight:700;margin:14px 0 6px}input{font:inherit;fo
 <div id="msg" role="status" hidden></div>
 
 <div id="accueil"><div id="carte">
- <section id="vQui"><h1>Qui monte sur le vélo ?</h1><div id="gens"></div><div id="retrouver" hidden><button class="fort" id="bRetr">Retrouver ma famille et mes balades</button><p class="petit">Choisissez votre dernière copie dans « Téléchargements » : un fichier dont le nom contient « echappee ».</p></div>
+ <section id="vQui"><h1>Qui monte sur le vélo ?</h1><div id="gens"></div><div id="retrouver" hidden><button class="fort" id="bRetr">Retrouver ma famille et mes balades</button><p class="petit">Choisissez votre dernière copie dans « Téléchargements » : un fichier dont le nom contient « echappee ».</p><button id="bRetrC" hidden>Retrouver avec mon code familial</button></div>
   <div id="famille"><div class="rang"><b>Défi famille : la route des Grandes Alpes, de Thonon à Nice</b><span id="famKm"></span></div><span class="jauge"><i id="famJ"></i></span><p id="famT"></p></div>
   <div class="rang"><span class="petit" id="etatC"></span><span id="sauve"></span></div><input type="file" id="fic" hidden></section>
  <section id="vProfil" hidden><div class="rang"><span class="rang" id="pTete"><button class="ico" id="pRet" title="Changer de personne" aria-label="Changer de personne"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span id="pNom"></span></span><button class="ico" id="pMod" title="Modifier le profil" aria-label="Modifier le profil"><svg viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg></button></div>
@@ -152,6 +152,14 @@ label,.lab{display:block;font-weight:700;margin:14px 0 6px}input{font:inherit;fo
   <div id="cBoite"><canvas id="cg" role="img" aria-label="Carte de France, touchez pour placer le départ puis l'arrivée"></canvas><div id="cOut"><button class="ico" id="cPlus" title="Agrandir" aria-label="Agrandir"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button class="ico" id="cMoins" title="Réduire" aria-label="Réduire"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button class="ico" id="cSens" title="Inverser départ et arrivée" aria-label="Inverser départ et arrivée"><svg viewBox="0 0 24 24"><path d="M8 20V4M4 8l4-4 4 4M16 4v16M12 16l4 4 4-4"/></svg></button><button class="ico" id="cRaz" title="Recommencer" aria-label="Recommencer"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2-5M4 4v5h5"/></svg></button></div></div>
   <div class="seg" role="group" aria-label="Type de voie"><button id="cRoute">Par la route</button><button id="cChemin">Par les chemins</button></div>
   <form id="fRoute" autocomplete="off"><div id="cBilan" hidden><div id="cProfil"></div><p id="cInfo"></p><label for="cNom">Nom de la route</label><input id="cNom" maxlength="50"><span class="lab">Paysage</span><div class="seg" id="cDecor" role="group" aria-label="Paysage"></div><div class="act"><button class="fort">Garder cette route</button></div></div></form></section>
+ <section id="vNuage" hidden><div class="rang" style="justify-content:flex-start"><button class="ico" id="nRet" title="Retour" aria-label="Retour"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Sauvegarde en ligne</h1></div>
+  <p>Après chaque balade, une copie part en ligne. Elle contient les prénoms, les objectifs, les balades et vos vraies routes. Les photos et les vidéos restent sur la tablette. La copie est chiffrée avec votre code familial : sans lui, personne ne peut la lire.</p>
+  <div id="nOff"><div class="act"><button class="fort" id="nCreer">Activer la sauvegarde</button></div>
+   <form id="fCode" autocomplete="off"><label for="nSaisi">J'ai déjà un code familial</label><input id="nSaisi" maxlength="20" autocapitalize="characters" spellcheck="false" placeholder="ABCD-EFGH-JKMN"><div class="act"><button>Retrouver ma famille</button></div></form></div>
+  <div id="nOn" hidden><span class="lab">Votre code familial</span><div class="rang" style="justify-content:flex-start"><b id="nCode"></b><button class="ico" id="nOeil" title="Afficher le code" aria-label="Afficher le code"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+   <p>Notez ce code ou prenez-le en photo, et gardez-le hors de la tablette. C'est lui qui permet de tout retrouver, et il ne peut pas être récupéré s'il est perdu.</p><p id="nEtat" role="status"></p>
+   <div class="act"><button class="fort" id="nMaint">Sauvegarder maintenant</button><button id="nStop">Arrêter la sauvegarde</button><button id="nEffacer">Effacer la copie en ligne</button></div></div>
+  <p id="nMsg" role="status"></p></section>
  <section id="vEdit" hidden><h1 id="eT"></h1><form id="fEdit" autocomplete="off"><label for="eNom">Prénom</label><input id="eNom" maxlength="20">
   <label for="eObj">Objectif par semaine, en minutes</label><input id="eObj" type="number" inputmode="numeric" min="5" max="1000"><span class="lab">Photo</span><div id="ePhoto"></div><input type="file" id="ficP" accept="image/*" hidden><span class="lab">Couleur</span><div id="eCoul"></div><p id="eMsg" role="alert"></p>
   <div class="act"><button class="fort">Enregistrer le profil</button><button type="button" id="eAnn">Annuler</button></div>
@@ -359,12 +367,16 @@ const CLE='echappee.v1',COUL=['#1f6fb5','#b8442a','#6a4bb0','#1d7a5f','#a0326e',
 let base={profils:[],balades:[]},moi=null,ecrit=true,prete=null,seance=null,objMin=0;
 const uid=()=>Date.now().toString(36)+L.random().toString(36).slice(2,6);
 const valide=b=>b&&Array.isArray(b.profils)&&Array.isArray(b.balades);
-function garder(){try{localStorage.setItem(CLE,JSON.stringify(base));ecrit=true}catch(e){ecrit=false;dire("L'enregistrement est impossible sur cet appareil. Vos balades seront perdues à la fermeture.",8000)}}
+/* Ce qui a été supprimé ici ne doit pas revenir de la copie en ligne */
+let sup=[];try{sup=JSON.parse(localStorage.getItem(CLE+'.sup'))||[]}catch(e){}
+const oublier=l=>{sup=sup.concat(l).slice(-3000);try{localStorage.setItem(CLE+'.sup',JSON.stringify(sup))}catch(e){}};
+let apresEcriture=()=>{};
+function garder(){try{localStorage.setItem(CLE,JSON.stringify(base));ecrit=true;apresEcriture()}catch(e){ecrit=false;dire("L'enregistrement est impossible sur cet appareil. Vos balades seront perdues à la fermeture.",8000)}}
 try{const b=JSON.parse(localStorage.getItem(CLE));if(valide(b))base=b}catch(e){}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 /* el('p',{class:'x'},'texte',enfant) : les prénoms sont toujours posés comme du texte */
 function el(t,a,...c){const e=document.createElement(t);for(const k in a||{}){if(k==='clic')e.onclick=a[k];else if(k==='css')e.style.cssText=a[k];else e.setAttribute(k,a[k])}c.forEach(x=>x!==null&&x!==undefined&&e.append(x));return e}
-const ICO={stylo:'<path d="M4 20l1-5L16 4l4 4L9 19z"/>',poubelle:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',retour:'<path d="M15 5l-7 7 7 7"/>',plus:'<path d="M12 5v14M5 12h14"/>',copie:'<path d="M12 4v11M7 10l5 5 5-5M4 20h16"/>',photo:'<path d="M4 8h4l2-3h4l2 3h4v11H4z"/><circle cx="12" cy="13" r="3.5"/>',tour:'<path d="M19 12a7 7 0 1 1-2-5M20 4v5h-5"/>',ouvrir:'<path d="M12 15V4M7 9l5-5 5 5M4 20h16"/>'};
+const ICO={stylo:'<path d="M4 20l1-5L16 4l4 4L9 19z"/>',poubelle:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',retour:'<path d="M15 5l-7 7 7 7"/>',plus:'<path d="M12 5v14M5 12h14"/>',copie:'<path d="M12 4v11M7 10l5 5 5-5M4 20h16"/>',photo:'<path d="M4 8h4l2-3h4l2 3h4v11H4z"/><circle cx="12" cy="13" r="3.5"/>',nuage:'<path d="M7 19h10a4 4 0 0 0 .6-8A6 6 0 0 0 6 10.5A4.3 4.3 0 0 0 7 19z"/>',tour:'<path d="M19 12a7 7 0 1 1-2-5M20 4v5h-5"/>',ouvrir:'<path d="M12 15V4M7 9l5-5 5 5M4 20h16"/>'};
 function ico(n,titre,f){const b=el('button',{class:'ico',title:titre,'aria-label':titre,clic:f});b.innerHTML='<svg viewBox="0 0 24 24">'+ICO[n]+'</svg>';return b}
 const photoOk=x=>typeof x==='string'&&x.length<300000&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(x);
 const pastille=p=>{const c=COUL[p.c%COUL.length];return photoOk(p.photo)?el('span',{class:'past photo','aria-hidden':'true',css:'background:'+c+';border-color:'+c},el('img',{src:p.photo,alt:''})):el('span',{class:'past','aria-hidden':'true',css:'background:'+c},(p.nom[0]||'?').toUpperCase())};
@@ -381,7 +393,7 @@ function regularite(p){const l=de(p);let n=0;for(let i=semaine(l,0).length&&som(
 const PALIERS=[10,25,50,100,250,500,1000,2500,5000];
 const PERIPLE=720;
 
-function vue(n){for(const v of ['vCarte','vQui','vProfil','vEdit','vVideo','vBilan'])$(v).hidden=v!==n;$('accueil').hidden=false;$('accueil').scrollTop=0}
+function vue(n){for(const v of ['vNuage','vCarte','vQui','vProfil','vEdit','vVideo','vBilan'])$(v).hidden=v!==n;$('accueil').hidden=false;$('accueil').scrollTop=0}
 function qui(){moi=null;const g=$('gens');g.textContent='';
  base.profils.forEach(p=>{const s=som(semaine(de(p),0),'s'),r=L.min(1,s/60/p.obj);
   g.append(el('button',{class:'pers',clic:()=>profil(p)},pastille(p),el('b',{},p.nom),el('span',{class:'jauge','aria-hidden':'true'},el('i',{css:'width:'+r*100+'%'})),el('span',{class:'petit'},L.round(s/60)+' min sur '+p.obj+' cette semaine')))});
@@ -407,7 +419,7 @@ function profil(p){moi=p;const l=de(p),v=vraies(l),r=records(l),s=som(semaine(l,
   $('semaines').append(el('span',{},i===7?'en cours':jm(x.t)))});
  $('lu').textContent='Touchez une barre pour lire sa valeur.';
  const h=$('histo');h.textContent='';if(!l.length)h.append(el('p',{},'Aucune balade pour le moment. Choisissez un paysage et lancez la première !'));
- l.slice(0,30).forEach(b=>h.append(el('div',{class:'lig'},el('span',{},new Date(b.t).toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'}),el('br'),el('span',{class:'petit'},titre(b))),el('b',{},duree(b.s)),el('b',{},b.v?nb(b.m/1000,2)+' km':'à la main'),el('b',{},b.v&&b.s?nb(b.m/b.s*3.6,1)+' km/h':''),ico('poubelle','Supprimer cette balade',()=>confirmer('Supprimer la balade du '+jm(b.t)+' ('+duree(b.s)+') ?',()=>{base.balades=base.balades.filter(x=>x!==b);garder();profil(p)})))));
+ l.slice(0,30).forEach(b=>h.append(el('div',{class:'lig'},el('span',{},new Date(b.t).toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'}),el('br'),el('span',{class:'petit'},titre(b))),el('b',{},duree(b.s)),el('b',{},b.v?nb(b.m/1000,2)+' km':'à la main'),el('b',{},b.v&&b.s?nb(b.m/b.s*3.6,1)+' km/h':''),ico('poubelle','Supprimer cette balade',()=>confirmer('Supprimer la balade du '+jm(b.t)+' ('+duree(b.s)+') ?',()=>{oublier([b.id]);base.balades=base.balades.filter(x=>x!==b);garder();profil(p)})))));
  if(l.length>30)h.append(el('p',{class:'petit'},'Les 30 dernières balades sont affichées. Les totaux tiennent compte de toutes.'));
  genre='libre';choixF='';dessinerModes();onglet('go');vue('vProfil');infos()}
 const titre=b=>{const c=PARCOURS.find(x=>x.id===b.pc),s=SEANCES.find(x=>x.id===b.sg);return c?c.nom+(b.fini?'':' (non terminé)'):s?s.nom:b.vn?String(b.vn):DECORS[b.d]?DECORS[b.d].nom:''};
@@ -423,7 +435,7 @@ function editer(p){ed=p;edC=p?p.c:base.profils.length%COUL.length;$('eT').textCo
 $('fEdit').onsubmit=e=>{e.preventDefault();const nom=$('eNom').value.trim(),o=L.round(+$('eObj').value);if(!nom)return $('eMsg').textContent='Écrivez un prénom.';if(!(o>=5&&o<=1000))return $('eMsg').textContent='Choisissez un objectif entre 5 et 1000 minutes.';
  let p=ed;if(p){p.nom=nom;p.obj=o;p.c=edC;p.photo=edP}else{p={id:uid(),nom,obj:o,c:edC,photo:edP};base.profils.push(p)}garder();ed?profil(p):qui()};
 $('eAnn').onclick=()=>ed?profil(ed):qui();
-$('eSup').onclick=()=>{const p=ed,n=de(p).length;confirmer('Supprimer le profil de '+p.nom+' et '+(n>1?'ses '+n+' balades':'son historique')+' ? Cette action est définitive.',()=>{base.profils=base.profils.filter(x=>x!==p);base.balades=base.balades.filter(b=>b.p!==p.id);garder();qui()})};
+$('eSup').onclick=()=>{const p=ed,n=de(p).length;confirmer('Supprimer le profil de '+p.nom+' et '+(n>1?'ses '+n+' balades':'son historique')+' ? Cette action est définitive.',()=>{oublier([p.id]);base.profils=base.profils.filter(x=>x!==p);base.balades=base.balades.filter(b=>b.p!==p.id);garder();qui()})};
 let ouiF=null;function confirmer(t,f){$('cT').textContent=t;ouiF=f;$('conf').hidden=false;$('cNon').focus()}
 $('cNon').onclick=()=>{$('conf').hidden=true};$('cOui').onclick=()=>{$('conf').hidden=true;ouiF()};
 $('pRet').onclick=qui;$('pMod').onclick=()=>editer(moi);$('oGo').onclick=()=>onglet('go');$('oPerf').onclick=()=>onglet('perf');
@@ -432,14 +444,17 @@ for(const b of $('objs').children)b.onclick=()=>{objMin=+b.dataset.m;[...$('objs
 /* Sauvegarde : fichier à garder, et relecture qui complète sans rien effacer */
 /* Copie de secours : on compte les balades faites depuis la dernière */
 const copiees=()=>{try{return JSON.parse(localStorage.getItem(CLE+'.copie'))||[]}catch(e){return[]}},noterCopie=()=>{try{localStorage.setItem(CLE+'.copie',JSON.stringify(base.balades.map(b=>b.id)))}catch(e){}};
-function etatCopie(){const c=new Set(copiees()),n=base.balades.filter(b=>!c.has(b.id)).length;$('etatC').textContent=n?n+(n>1?' balades sans':' balade sans')+' copie de secours. Touchez la flèche vers le bas.':'Les performances restent sur cette tablette.';$('etatC').style.fontWeight=n>=3?'700':''}
+function etatCopie(){if(nuageOk&&nu){$('etatC').style.fontWeight='';$('etatC').textContent=envoi?'Sauvegarde en cours...':nu.sale||nu.err?'Sauvegarde en ligne en attente.':'Sauvegardé en ligne '+quand(nu.t)+'.';return}const c=new Set(copiees()),n=base.balades.filter(b=>!c.has(b.id)).length;$('etatC').textContent=n?n+(n>1?' balades sans':' balade sans')+' copie de secours. Touchez la flèche vers le bas.':'Les performances restent sur cette tablette.';$('etatC').style.fontWeight=n>=3?'700':''}
 $('bRetr').onclick=()=>$('fic').click();
 /* Demande à Chrome de ne pas effacer les données quand la place manque */
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}
 $('sauve').append(ico('tour',"Mettre à jour l'application",()=>location.reload()),ico('copie','Enregistrer une copie des performances',()=>{if(apercu)return dire("La copie dans un fichier n'est pas possible dans l'aperçu. Elle le sera dans la version en ligne.",6000);
  const d=new Date(),a=el('a',{href:URL.createObjectURL(new Blob([JSON.stringify(base)],{type:'application/json'})),download:'echappee-'+d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)+'.json'});a.click();noterCopie();etatCopie();dire('Copie enregistrée dans les téléchargements.',4000)}),ico('ouvrir','Reprendre une copie enregistrée',()=>$('fic').click()));
 /* Un profil du même prénom est complété, jamais doublé */
-function fusion(b){if(!valide(b))throw 0;let n=0;const vers={},cle=x=>String(x).trim().toLowerCase();
+function fusion(b,ligne){if(!valide(b))throw 0;let n=0;const sorti=new Set(sup),L0=l=>Array.isArray(l)?l:[];
+ if(ligne)b={profils:b.profils.filter(x=>x&&!sorti.has(x.id)),balades:b.balades.filter(x=>x&&!sorti.has(x.id)&&!sorti.has(x.p)),routes:L0(b.routes).filter(x=>x&&!sorti.has(x.id))};
+ else if(sup.length){const revenu=new Set(b.profils.concat(b.balades,L0(b.routes)).map(x=>x&&x.id));sup=sup.filter(x=>!revenu.has(x));oublier([])}
+ const vers={},cle=x=>String(x).trim().toLowerCase();
  b.profils.forEach(p=>{const x=p&&(base.profils.find(x=>x.id===p.id)||base.profils.find(x=>cle(x.nom)===cle(p.nom)));if(x){vers[p.id]=x.id;if(!x.photo&&photoOk(p.photo))x.photo=p.photo}else if(p&&p.id&&typeof p.nom==='string')base.profils.push({photo:photoOk(p.photo)?p.photo:'',id:String(p.id),nom:p.nom.slice(0,20),obj:+p.obj||60,c:L.abs(p.c|0)%COUL.length,d:p.d})});
  b.balades.forEach(r=>{const qui=r&&(vers[r.p]||r.p);if(r&&r.id&&+r.t>0&&+r.s>=0&&+r.m>=0&&base.profils.some(p=>p.id===qui)&&!base.balades.some(x=>x.id===r.id)){const q={id:String(r.id),p:qui,t:+r.t,d:r.d|0,v:!!r.v,m:+r.m,s:+r.s,vmax:+r.vmax||0,cad:+r.cad||0,w:+r.w||0,k:String(r.k||'libre'),pc:String(r.pc||''),sg:String(r.sg||''),vn:String(r.vn||'').slice(0,40),fini:!!r.fini,juste:+r.juste||0};if(Array.isArray(r.tr)&&r.tr.length>1&&r.tr.every(x=>typeof x==='number'))q.tr=r.tr;base.balades.push(q);n++}});(Array.isArray(b.routes)?b.routes:[]).forEach(x=>{if(routeOk(x)&&!(base.routes||[]).some(y=>y.id===x.id))base.routes=(base.routes||[]).concat({id:String(x.id),nom:x.nom.slice(0,50),d:x.d|0,long:+x.long,al:x.al,pt:x.pt})});mesRoutes();garder();return n}
 $('fic').onchange=e=>{const f=e.target.files[0],r=new FileReader();if(!f)return;r.onload=()=>{try{const n=fusion(JSON.parse(r.result));qui();dire(n?n+(n>1?' balades ajoutées.':' balade ajoutée.'):'Profils à jour, aucune nouvelle balade.',4000)}catch(x){dire("Ce fichier n'est pas une copie d'Échappée.",5000)}};r.readAsText(f);e.target.value=''};
@@ -602,7 +617,7 @@ function ajouterRoute(r,perso){const c={id:String(r.id),nom:r.nom.slice(0,50),d:
 ROUTES.forEach(r=>ajouterRoute(r,false));
 function mesRoutes(){(base.routes||[]).filter(r=>routeOk(r)&&!PARCOURS.some(c=>c.id===r.id)).forEach(r=>ajouterRoute(r,true))}
 mesRoutes();choixR=PARCOURS.find(c=>c.reel);
-function oter(c){confirmer('Supprimer la route « '+c.nom+' » ? Les balades déjà faites restent dans les performances.',()=>{base.routes=(base.routes||[]).filter(r=>r.id!==c.id);PARCOURS.splice(PARCOURS.indexOf(c),1);if(choixR===c)choixR=PARCOURS.find(x=>x.reel);garder();dessinerModes()})}
+function oter(c){confirmer('Supprimer la route « '+c.nom+' » ? Les balades déjà faites restent dans les performances.',()=>{oublier([c.id]);base.routes=(base.routes||[]).filter(r=>r.id!==c.id);PARCOURS.splice(PARCOURS.indexOf(c),1);if(choixR===c)choixR=PARCOURS.find(x=>x.reel);garder();dessinerModes()})}
 
 /* Choix d'une route sur la carte */
 const plan={c:{x:versX(2.6),y:versY(46.4),z:6},a:null,b:null,r:null,d:0,marche:false,tour:0};
@@ -652,6 +667,44 @@ let planZ=-1;function suivrePlan(){if(!trace||!trace.reel)return;const z=L.min(m
 /* Les traces servent aux fantômes : on garde les utiles, les totaux ne changent jamais */
 function alleger(){const g={};base.balades.filter(b=>b.tr).sort((a,b)=>b.t-a.t).forEach(b=>{const k=b.p+(b.pc||'')+(b.fini?'f':'');const e=g[k]=g[k]||{n:0,best:meilleur(b.pc?reussis(b.pc,b.p).filter(x=>x.tr):[])};if(e.n++>=2&&b!==e.best)delete b.tr})}
 try{ranger(JSON.parse(localStorage.getItem(CLE+'.encours')))}catch(e){}
+/* ---------- Sauvegarde en ligne : chiffrée ici avec le code familial, l'hébergeur ne peut pas la lire ---------- */
+const NUAGE={projet:'',adresse:'https://firestore.googleapis.com'},ALPHA='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+const nuageOk=!!(NUAGE.projet&&!apercu&&window.crypto&&crypto.subtle);
+let nu=null,cles=null,envoi=false,minuterie=0;try{nu=JSON.parse(localStorage.getItem(CLE+'.nuage'))}catch(e){}
+const noterNu=()=>{try{nu?localStorage.setItem(CLE+'.nuage',JSON.stringify(nu)):localStorage.removeItem(CLE+'.nuage')}catch(e){}};
+const propre=c=>String(c).toUpperCase().replace(/[^A-Z0-9]/g,''),beau=c=>c.replace(/(.{4})(?=.)/g,'$1-'),codeOk=c=>c.length===12&&[...c].every(x=>ALPHA.includes(x));
+function nouveauCode(){let c='';while(c.length<12){const o=crypto.getRandomValues(new Uint8Array(1))[0];if(o<248)c+=ALPHA[o%31]}return c}
+async function clesDe(code){if(cles&&cles.code===code)return cles;const T=new TextEncoder(),m=await crypto.subtle.importKey('raw',T.encode(code),'PBKDF2',false,['deriveBits']),b=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:T.encode('echappee-velo.v1'),iterations:200000},m,512));
+ return cles={code,id:[...b.slice(0,32)].map(x=>('0'+x.toString(16)).slice(-2)).join(''),k:await crypto.subtle.importKey('raw',b.slice(32),'AES-GCM',false,['encrypt','decrypt'])}}
+async function chiffrer(o,k){const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,new TextEncoder().encode(JSON.stringify(o))));let s='';for(const p of [iv,c])for(let i=0;i<p.length;i+=8192)s+=String.fromCharCode.apply(null,p.subarray(i,i+8192));return btoa(s)}
+async function dechiffrer(t,k){const b=Uint8Array.from(atob(t),x=>x.charCodeAt(0));return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12))))}
+async function distant(m,id,q,corps){const a=new AbortController(),t=setTimeout(()=>a.abort(),25000);try{const r=await fetch(NUAGE.adresse+'/v1/projects/'+NUAGE.projet+'/databases/(default)/documents/sauvegardes/'+id+(q||''),{method:m,signal:a.signal,cache:'no-store',headers:corps?{'Content-Type':'application/json'}:undefined,body:corps?JSON.stringify(corps):undefined});if(r.status===404)return null;const j=await r.json();if(!r.ok){const e=new Error(j.error&&j.error.status||'');e.code=r.status;e.etat=e.message;throw e}return j}finally{clearTimeout(t)}}
+/* Sans photo, et sans les tracés de fantôme si la copie devenait trop lourde */
+const aEnvoyer=leger=>({profils:base.profils.map(p=>{const q=Object.assign({},p);delete q.photo;return q}),balades:leger?base.balades.map(b=>{const q=Object.assign({},b);delete q.tr;return q}):base.balades,routes:base.routes||[]});
+async function lireCopie(c){const d=await distant('GET',c.id);return d?{v:await dechiffrer(d.fields.v.stringValue,c.k),u:d.updateTime}:null}
+/* Lire, fusionner, puis envoyer : la copie en ligne ne peut que s'enrichir */
+async function synchroniser(){if(!nuageOk||!nu||envoi||enRoute)return;envoi=true;const code=nu.code;nu.sale=true;noterNu();etatNuage();
+ try{const c=await clesDe(code);for(let essai=0;;essai++){const d=await lireCopie(c);if(!nu||nu.code!==code)return;if(d){silence=true;try{fusion(d.v,true)}finally{silence=false}}
+   nu.sale=false;let v=await chiffrer(aEnvoyer(false),c.k);if(v.length>900000)v=await chiffrer(aEnvoyer(true),c.k);if(!nu||nu.code!==code)return;
+   try{await distant('PATCH',c.id,d?'?currentDocument.updateTime='+encodeURIComponent(d.u):'?currentDocument.exists=false',{fields:{v:{stringValue:v},t:{integerValue:String(Date.now())}}});break}catch(e){if(essai<2&&(e.code===409||e.etat==='FAILED_PRECONDITION'||e.etat==='ALREADY_EXISTS'))continue;throw e}}
+  if(nu&&nu.code===code){nu.t=Date.now();nu.err=''}}
+ catch(e){if(nu&&nu.code===code){nu.sale=true;nu.err=e.code===403?"L'espace en ligne refuse la sauvegarde.":e.code===429?"L'espace en ligne est saturé pour aujourd'hui.":e.name==='OperationError'?'La copie en ligne est illisible.':'En attente de connexion.'}}
+ finally{envoi=false;noterNu();etatNuage();if(!$('vQui').hidden)etatCopie();if(nu&&nu.sale&&!nu.err)programmer()}}
+let silence=false;function programmer(){if(!nuageOk||!nu||silence)return;if(!nu.sale){nu.sale=true;noterNu()}clearTimeout(minuterie);minuterie=setTimeout(synchroniser,4000)}
+const quand=t=>{const d=new Date(t),j=d.toDateString()===new Date().toDateString();return(j?"aujourd'hui":'le '+d.toLocaleDateString('fr-FR',{day:'numeric',month:'long'}))+' à '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})};
+function etatNuage(){if(!nuageOk)return;$('nOff').hidden=!!nu;$('nOn').hidden=!nu;if(!nu)return;$('nEtat').textContent=envoi?'Sauvegarde en cours...':(nu.err?nu.err+' ':'')+(nu.t?'Dernière sauvegarde '+quand(nu.t)+'.':'Pas encore de sauvegarde.')}
+let voirCode=false;function dessinerCode(){$('nCode').textContent=nu?voirCode?beau(nu.code):'\u2022\u2022\u2022\u2022-\u2022\u2022\u2022\u2022-\u2022\u2022\u2022\u2022':'';$('nOeil').setAttribute('aria-pressed',voirCode)}
+function ouvrirNuage(voir){voirCode=!!voir;$('nMsg').textContent='';$('nSaisi').value='';dessinerCode();etatNuage();vue('vNuage')}
+$('nRet').onclick=()=>qui();$('nOeil').onclick=()=>{voirCode=!voirCode;dessinerCode()};
+$('nCreer').onclick=()=>{nu={code:nouveauCode(),t:0,sale:true,err:''};noterNu();ouvrirNuage(true);synchroniser()};
+$('nMaint').onclick=()=>synchroniser();
+$('nStop').onclick=()=>confirmer("Arrêter la sauvegarde sur cette tablette ? La copie déjà en ligne reste disponible avec votre code. Notez-le avant d'arrêter.",()=>{nu=null;clearTimeout(minuterie);noterNu();ouvrirNuage()});
+$('nEffacer').onclick=()=>confirmer('Effacer définitivement la copie en ligne et arrêter la sauvegarde ? Les données de cette tablette sont conservées.',async()=>{try{const c=await clesDe(nu.code);await distant('DELETE',c.id);nu=null;clearTimeout(minuterie);noterNu();ouvrirNuage();$('nMsg').textContent='La copie en ligne est effacée.'}catch(e){$('nMsg').textContent="La copie n'a pas pu être effacée. Vérifiez la connexion Wi-Fi, puis recommencez."}});
+$('fCode').onsubmit=async e=>{e.preventDefault();const code=propre($('nSaisi').value),dit=t=>{$('nMsg').textContent=t};if(!codeOk(code))return dit('Le code compte 12 lettres et chiffres, sans O, I, L, 0 ni 1.');dit('Recherche de la copie...');
+ try{const d=await lireCopie(await clesDe(code));if(!d)return dit('Aucune copie trouvée avec ce code. Vérifiez chaque caractère.');nu={code,t:0,sale:true,err:''};noterNu();const n=fusion(d.v,true);qui();dire('Famille retrouvée, '+n+(n>1?' balades reprises.':' balade reprise.'),6000);synchroniser()}
+ catch(x){dit(x.code===403?"L'espace en ligne refuse l'accès.":'La copie est injoignable. Vérifiez la connexion Wi-Fi, puis recommencez.')}};
+if(nuageOk){$('sauve').prepend(ico('nuage','Sauvegarde en ligne',()=>ouvrirNuage()));$('bRetrC').hidden=false;$('bRetrC').onclick=()=>{ouvrirNuage();$('nSaisi').focus()};addEventListener('online',()=>{if(nu&&nu.sale)synchroniser()});setTimeout(()=>{if(nu&&nu.sale)synchroniser()},3000)}
+apresEcriture=programmer;
 qui();
 
 /* ---------- Balade ---------- */
@@ -665,7 +718,7 @@ function arreter(accueil){if(!enRoute||arrivee)return;pause=true;vit=0;affiche()
 function reprendre(){pause=false;$('halte').hidden=true;eveil()}
 $('bPause').onclick=()=>arreter(false);$('bAcc').onclick=()=>arreter(true);$('hOui').onclick=reprendre;$('hFin').onclick=()=>finir();$('hAcc').onclick=()=>{const g=secs>=30;finir();qui();if(g&&ecrit)dire('Balade enregistrée.',3000)};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pause)reprendre()});
-function finir(){pause=false;$('halte').hidden=true;enRoute=false;mode='';cible=0;vit=0;cadence=watts=null;$('bBt').className='';try{appareil&&appareil.gatt.disconnect()}catch(e){}try{veille&&veille.release()}catch(e){}
+function finir(){setTimeout(()=>{if(nu&&nu.sale)synchroniser()},1500);pause=false;$('halte').hidden=true;enRoute=false;mode='';cible=0;vit=0;cadence=watts=null;$('bBt').className='';try{appareil&&appareil.gatt.disconnect()}catch(e){}try{veille&&veille.release()}catch(e){}
  $('roule').hidden=true;dire('');$('etat').textContent='';bilan();trace=null;fantome=null;fermerFilm();infos()}
 const temps=()=>{const s=L.floor(secs),h=L.floor(s/3600),m=L.floor(s/60)%60,p=x=>(x<10?'0':'')+x;return h?h+':'+p(m)+':'+p(s%60):m+':'+p(s%60)};
 function affiche(){$('v').textContent=L.round(vit);$('km').textContent='km '+L.floor(metres/1000);$('cad').textContent=mode==='bt'&&cadence!==null?L.round(cadence):'--';$('dist').textContent=nb(metres/1000,2);$('duree').textContent=temps();
