@@ -43,6 +43,12 @@ p{margin:0 0 16px}
 #decors button{flex:1 1 22%;margin:6px;padding:0;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 0 0 2px #cfd3cf}
 #decors button[aria-pressed=true]{box-shadow:0 0 0 5px var(--yellow)}
 #decors canvas{display:block;width:100%}
+#choix{position:fixed;top:0;right:0;bottom:0;left:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(16,26,38,.45)}#choix[hidden]{display:none}
+#choix>div{background:#fffdf6;border-radius:22px;padding:18px;width:100%;max-width:1080px;max-height:100%;overflow:auto}
+#choix .tete{display:flex;align-items:center;justify-content:space-between;margin:0 8px 8px}#choix h2{margin:0;font-size:26px}
+#carres{display:flex;flex-wrap:wrap}#carres button{flex:0 0 calc(25% - 16px);margin:8px;padding:0;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 0 0 2px #cfd3cf;color:inherit}
+#carres button[aria-pressed=true]{box-shadow:0 0 0 5px var(--yellow)}#carres canvas{display:block;width:100%}#carres span{display:block;padding:12px 6px;font-size:18px;font-weight:700}
+@media(max-width:700px){#carres button{flex-basis:calc(50% - 16px)}}
 #decors span{display:block;padding:9px 4px;font-weight:700}
 .act{display:flex;flex-wrap:wrap;margin:0 -6px}
 .act button{flex:1 1 240px;margin:6px;border-radius:12px;padding:14px 18px;font-weight:700;font-size:19px;background:#e4e9e6}
@@ -93,6 +99,7 @@ label,.lab{display:block;font-weight:700;margin:14px 0 6px}input{font:inherit;fo
 </style>
 </head>
 <body>
+<div id="choix" role="dialog" aria-modal="true" aria-labelledby="choixT" hidden><div><div class="tete"><h2 id="choixT">Choisir un paysage</h2><button class="ico" id="choixX" title="Fermer" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="carres"></div></div></div>
 <canvas id="vue" role="img" aria-label="Route qui défile dans le paysage"></canvas>
 
 <video id="film" hidden playsinline muted></video>
@@ -297,8 +304,8 @@ function taille(){const r=L.min(1.25,window.devicePixelRatio||1)*qual;W=cv.width
 addEventListener('resize',taille);
 let actif=decor;function choisir(i){decor=i;try{localStorage.setItem('decor',i)}catch(e){}
  const montrer=()=>{if(decor!==i)return;actif=i;F=fondDe(DECORS[i],W,H);DECORS.forEach((d,k)=>{if(k!==i&&d.photo.pret&&!d.vignette)liberer(d)})};preparer(DECORS[i]).then(montrer,montrer);[...$('decors').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i))}
-let file=new Promise(r=>setTimeout(r,60)).then(()=>preparer(DECORS[decor])).catch(()=>{});DECORS.forEach((d,i)=>{const b=document.createElement('button'),c=document.createElement('canvas'),s=document.createElement('span');c.width=300;c.height=170;s.textContent=d.nom;b.append(c,s);b.onclick=()=>choisir(i);$('decors').append(b);
- const vignette=()=>peindre(c.getContext('2d'),300,170,d,fondDe(d,300,170),130,70);vignette();
+let file=new Promise(r=>setTimeout(r,60)).then(()=>preparer(DECORS[decor])).catch(()=>{});DECORS.forEach((d,i)=>{const b=document.createElement('button'),c=document.createElement('canvas'),s=document.createElement('span');c.width=480;c.height=272;s.textContent=d.nom;b.append(c,s);b.onclick=()=>choisir(i);$('decors').append(b);
+ const vignette=()=>peindre(c.getContext('2d'),480,272,d,fondDe(d,480,272),130,70);vignette();
  d.vignette=true;file=file.then(()=>preparer(d)).then(()=>{vignette();d.vignette=false;if(decor!==i&&actif!==i)liberer(d)}).catch(()=>{d.vignette=false})});
 let tm;function dire(t,ms){$('msg').textContent=t;$('msg').hidden=!t;clearTimeout(tm);if(ms)tm=setTimeout(()=>{$('msg').hidden=true},ms)}
 const nb=(x,n)=>x.toFixed(n).replace('.',',');
@@ -568,7 +575,10 @@ $('plus').onclick=()=>manuel(2);$('moins').onclick=()=>manuel(-2);
 addEventListener('keydown',e=>{if(enRoute&&mode==='main'){if(e.key==='ArrowUp')manuel(2);if(e.key==='ArrowDown')manuel(-2)}});
 $('aMan').onclick=()=>{if(!pretARouler())return;mode='main';cible=20;partir()};
 $('aBt').onclick=()=>connecter(false);$('bBt').onclick=()=>connecter(false);$('tous').onclick=()=>connecter(true);
-$('bDecor').onclick=()=>{choisir((decor+1)%4);dire(DECORS[decor].nom,2000)};$('bFin').onclick=finir;
+/* Choix du paysage pendant la balade : la route continue derrière */
+function fermerChoix(){$('choix').hidden=true;$('carres').textContent='';$('bDecor').focus()}
+$('bDecor').onclick=()=>{const h=$('carres');h.textContent='';DECORS.forEach((d,i)=>{const v=$('decors').children[i].firstChild,c=document.createElement('canvas'),n=c.width=c.height=v.height;c.getContext('2d').drawImage(v,(v.width-n)*.5,0,n,n,0,0,n,n);const b=el('button',{},c,el('span',{},d.nom));b.setAttribute('aria-pressed',i===decor);b.onclick=()=>{fermerChoix();if(i!==decor){choisir(i);dire(d.nom,2000)}};h.append(b)});$('choix').hidden=false;h.children[decor].focus()};
+$('choixX').onclick=fermerChoix;$('choix').onclick=e=>{if(e.target===$('choix'))fermerChoix()};document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('choix').hidden)fermerChoix()});$('bFin').onclick=finir;
 $('bPlein').onclick=()=>{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();if(p&&p.catch)p.catch(()=>dire("Le plein écran n'est pas autorisé ici.",3000))};
 function infos(){const m=navigator.userAgent.match(/Chrome\/(\d+)/),a=navigator.userAgent.match(/Android ([\d.]+)/),l=[['Android',a?a[1]:'non détecté'],['Chrome',m?m[1]:'non détecté'],['Adresse sécurisée',isSecureContext?'oui':'non'],['Bluetooth dans le navigateur',navigator.bluetooth?(apercu?'bloqué dans cet aperçu':'oui'):'non'],['Messages reçus du vélo',trames],['Dernière erreur',$('etat').dataset.err||'aucune']];
  $('infos').textContent='';l.forEach(x=>{const t=document.createElement('dt'),d=document.createElement('dd');t.textContent=x[0];d.textContent=x[1];$('infos').append(t,d)})}
