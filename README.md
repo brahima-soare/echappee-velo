@@ -4,12 +4,17 @@ Application web pour vélo d'appartement : une route avance dans un paysage réa
 
 - Connexion Bluetooth au vélo (FTMS, ou capteur de vitesse et cadence), dans Chrome.
 - Quatre paysages, six parcours avec profil, quatre séances guidées, vidéos personnelles.
+- Vraies routes de France : carte, tracé et relief de l'IGN (data.geopf.fr), choisis en touchant la carte.
 - Un profil par personne : objectif de la semaine, records, historique, fantôme.
 - Fonctionne hors ligne après la première ouverture.
 
 ## Données personnelles
 
 Les profils, photos, vidéos et performances restent sur l'appareil. Ce dépôt n'en contient aucun, et `.gitignore` écarte les fichiers de sauvegarde.
+
+Pour l'onglet « Vraie route », les lieux cherchés et les points touchés sur la carte sont envoyés à l'IGN pour calculer le tracé. Rien d'autre ne sort de l'appareil.
+
+Données des routes : IGN, BD TOPO et RGE ALTI, licence ouverte Etalab 2.0.
 
 ## Mise en ligne
 
