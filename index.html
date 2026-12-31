@@ -43,7 +43,8 @@ p{margin:0 0 16px}
 #decors button{flex:1 1 22%;margin:6px;padding:0;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 0 0 2px #cfd3cf}
 #decors button[aria-pressed=true]{box-shadow:0 0 0 5px var(--yellow)}
 #decors canvas{display:block;width:100%}
-#choix{position:fixed;top:0;right:0;bottom:0;left:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(16,26,38,.45)}#choix[hidden]{display:none}
+#choix,#halte{position:fixed;top:0;right:0;bottom:0;left:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(16,26,38,.45)}#choix[hidden],#halte[hidden]{display:none}
+#halte{z-index:29}#halte>div{background:#fffdf6;border-radius:22px;padding:28px;width:100%;max-width:560px;max-height:100%;overflow:auto;text-align:center}#halte h2{margin:0 0 8px;font-size:34px}#halte p{margin:0 0 22px;font-size:19px}#halte button{display:block;width:100%;margin:12px 0 0;min-height:60px;border-radius:14px;background:#e4e9e6;color:inherit;font-size:20px;font-weight:700}#halte .fort{background:var(--yellow)}
 #choix>div{background:#fffdf6;border-radius:22px;padding:18px;width:100%;max-width:1080px;max-height:100%;overflow:auto}
 #choix .tete{display:flex;align-items:center;justify-content:space-between;margin:0 8px 8px}#choix h2{margin:0;font-size:26px}
 #carres{display:flex;flex-wrap:wrap}#carres button{flex:0 0 calc(25% - 16px);margin:8px;padding:0;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 0 0 2px #cfd3cf;color:inherit}
@@ -60,7 +61,7 @@ dl{margin:0;display:grid;grid-template-columns:auto 1fr;grid-gap:4px 18px}dd{mar
 @media(max-width:700px){#decors button{flex-basis:42%}h1{font-size:36px}#carte{padding:20px 16px}
  #borne{width:116px}#borne b{font-size:56px}#borne i{height:34px;font-size:16px;padding-top:9px}#borne span{font-size:16px;padding-bottom:8px}
  #compteurs{flex-wrap:wrap;margin-left:8px;padding:8px 2px}#compteurs div{flex:1 1 45%;padding:3px 8px;font-size:14px}#compteurs b{font-size:24px}
- #pente{top:76px}#msg{bottom:250px}#manuel{bottom:176px}#outils button{margin-left:6px}}
+ #pente{top:76px}#msg{bottom:250px}#manuel{bottom:176px}#outils button{margin-left:6px;width:46px;height:46px;padding:9px}}
 @media(max-height:480px){#borne{width:120px}#borne b{font-size:52px}#borne i{height:30px;padding-top:6px}#manuel{bottom:100px}#compteurs b{font-size:28px}}
 .rang{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}#pTete{flex-wrap:nowrap}
 .ico{background:#e4e9e6;border-radius:12px;width:48px;height:48px;padding:11px;margin:4px}.ico svg,.ajout svg{width:26px;height:26px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -100,6 +101,7 @@ label,.lab{display:block;font-weight:700;margin:14px 0 6px}input{font:inherit;fo
 </head>
 <body>
 <div id="choix" role="dialog" aria-modal="true" aria-labelledby="choixT" hidden><div><div class="tete"><h2 id="choixT">Choisir un paysage</h2><button class="ico" id="choixX" title="Fermer" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="carres"></div></div></div>
+<div id="halte" role="dialog" aria-modal="true" aria-labelledby="hT" hidden><div><h2 id="hT"></h2><p id="hP"></p><button class="fort" id="hOui">Reprendre</button><button id="hAcc">Revenir à l'accueil</button><button id="hFin">Terminer et voir le bilan</button></div></div>
 <canvas id="vue" role="img" aria-label="Route qui défile dans le paysage"></canvas>
 
 <video id="film" hidden playsinline muted></video>
@@ -108,6 +110,8 @@ label,.lab{display:block;font-weight:700;margin:14px 0 6px}input{font:inherit;fo
  <div id="pente" aria-live="off"><b class="cond" id="pc">0 %</b><span id="pt">Plat</span></div>
  <div id="panP" hidden></div><div id="panS" hidden><div class="rang"><b id="sNom" class="cond"></b><b id="sT" class="cond"></b></div><div id="sPh" aria-hidden="true"></div><p id="sC"></p><span class="petit" id="sN"></span></div><div id="ecart" hidden></div><div id="chip"></div><div id="avance"></div>
  <div id="outils">
+  <button id="bAcc" title="Page d'accueil" aria-label="Page d'accueil"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M6 9v11h12V9M10 20v-6h4v6"/></svg></button>
+  <button id="bPause" title="Pause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
   <button id="bDecor" title="Changer de paysage" aria-label="Changer de paysage"><svg viewBox="0 0 24 24"><path d="M2 20l7-12 5 8 2-3 6 7z"/><circle cx="17" cy="6" r="2"/></svg></button>
   <button id="bBt" title="Connecter le vélo" aria-label="Connecter le vélo"><svg viewBox="0 0 24 24"><path d="M6 7l12 10-6 5V2l6 5L6 17"/></svg></button>
   <button id="bPlein" title="Plein écran" aria-label="Plein écran"><svg viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg></button>
@@ -144,7 +148,7 @@ label,.lab{display:block;font-weight:700;margin:14px 0 6px}input{font:inherit;fo
  <section id="vVideo" hidden><h1>Régler la vidéo</h1><form id="fVideo" autocomplete="off"><label for="vNom">Nom du trajet</label><input id="vNom" maxlength="40">
   <label for="vKmh">Vitesse moyenne pendant le tournage, en km/h</label><input id="vKmh" type="number" inputmode="numeric" min="5" max="130"><p class="petit">À cette vitesse de pédalage, la vidéo défilera normalement. Plus lentement ou plus vite, elle suivra.</p><p id="vMsg" role="alert"></p>
   <div class="act"><button class="fort">Enregistrer la vidéo</button><button type="button" id="vAnn">Annuler</button></div></form></section>
- <section id="vBilan" hidden><h1 id="bT"></h1><div class="tuiles" id="bTu"></div><div id="bF"></div><div class="act"><button class="fort" id="bOk">Terminer</button><button id="bPerf">Voir mes performances</button></div></section>
+ <section id="vBilan" hidden><h1 id="bT"></h1><div class="tuiles" id="bTu"></div><div id="bF"></div><div class="act"><button class="fort" id="bOk">Terminer</button><button id="bPerf">Voir mes performances</button><button id="bMais">Page d'accueil</button></div></section>
 </div></div>
 <div id="conf" hidden role="dialog" aria-modal="true" aria-labelledby="cT"><div><p id="cT"></p><div class="act"><button id="cNon">Garder</button><button id="cOui">Supprimer</button></div></div></div>
 
@@ -444,7 +448,7 @@ function bilan(){const b=resume(seance),avant=de(moi),r=records(avant);seance=nu
  const s=som(semaine(de(moi),0),'s')/60;f.push(s>=moi.obj?'Objectif de la semaine atteint.':'Encore '+L.ceil(moi.obj-s)+' min pour atteindre votre objectif de la semaine.');
  if(!b.v)f.push('Vitesse réglée à la main : seule la durée compte dans le suivi.');if(!ok)f.push("Attention, la balade n'a pas pu être enregistrée sur cet appareil.");
  $('bF').textContent='';f.forEach(x=>$('bF').append(el('p',{},x)));vue('vBilan')}
-$('bOk').onclick=()=>profil(moi);$('bPerf').onclick=()=>{profil(moi);onglet('perf')};
+$('bOk').onclick=()=>profil(moi);$('bMais').onclick=()=>qui();$('bPerf').onclick=()=>{profil(moi);onglet('perf')};
 fetch('foyer.json').then(r=>r.ok?r.json():null).then(l=>{if(!Array.isArray(l))return;const vide=!base.profils.length;let n=0;
  l.slice(0,8).forEach((x,i)=>{const ph=photoOk(x.photo)?x.photo:'',p=base.profils.find(q=>q.id==='foyer'+i);if(vide){base.profils.push({id:'foyer'+i,nom:String(x.nom).slice(0,20),obj:60,c:i,photo:ph});n++}else if(p&&p.photo===undefined&&p.nom===x.nom){p.photo=ph;n++}});
  if(n){garder();if(!$('vQui').hidden)qui()}}).catch(()=>{});
@@ -564,7 +568,14 @@ qui();
 async function eveil(){try{if('wakeLock' in navigator)veille=await navigator.wakeLock.request('screen')}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(enRoute&&!document.hidden)eveil()});
 function partir(){if(!enRoute){enRoute=true;metres=0;secs=0;vit=0;pos=0;$('avance').style.width=0;preparerMode();ouvrirSeance()}$('accueil').hidden=true;$('roule').hidden=false;$('manuel').hidden=mode==='bt';eveil();affiche()}
-function finir(){enRoute=false;mode='';cible=0;vit=0;cadence=watts=null;$('bBt').className='';try{appareil&&appareil.gatt.disconnect()}catch(e){}try{veille&&veille.release()}catch(e){}
+/* Pause : rien ne compte, même si le vélo tourne encore */
+let pause=false;
+function arreter(accueil){if(!enRoute||arrivee)return;pause=true;vit=0;affiche();$('hT').textContent=accueil?"Revenir à l'accueil ?":'En pause';
+ $('hP').textContent=nb(metres/1000,2)+' km en '+temps()+'. '+(secs>=30?'Votre balade sera enregistrée si vous quittez.':'Moins de 30 secondes : cette balade ne sera pas enregistrée si vous quittez.');$('halte').hidden=false;$('hOui').focus()}
+function reprendre(){pause=false;$('halte').hidden=true;eveil()}
+$('bPause').onclick=()=>arreter(false);$('bAcc').onclick=()=>arreter(true);$('hOui').onclick=reprendre;$('hFin').onclick=()=>finir();$('hAcc').onclick=()=>{const g=secs>=30;finir();qui();if(g&&ecrit)dire('Balade enregistrée.',3000)};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pause)reprendre()});
+function finir(){pause=false;$('halte').hidden=true;enRoute=false;mode='';cible=0;vit=0;cadence=watts=null;$('bBt').className='';try{appareil&&appareil.gatt.disconnect()}catch(e){}try{veille&&veille.release()}catch(e){}
  $('roule').hidden=true;dire('');$('etat').textContent='';bilan();trace=null;fantome=null;fermerFilm();infos()}
 const temps=()=>{const s=L.floor(secs),h=L.floor(s/3600),m=L.floor(s/60)%60,p=x=>(x<10?'0':'')+x;return h?h+':'+p(m)+':'+p(s%60):m+':'+p(s%60)};
 function affiche(){$('v').textContent=L.round(vit);$('km').textContent='km '+L.floor(metres/1000);$('cad').textContent=mode==='bt'&&cadence!==null?L.round(cadence):'--';$('dist').textContent=nb(metres/1000,2);$('duree').textContent=temps();
@@ -572,7 +583,7 @@ function affiche(){$('v').textContent=L.round(vit);$('km').textContent='km '+L.f
  const p=L.round(dAlt(pos)*rel(DECORS[decor])*100);$('pc').textContent=p+' %';$('pt').textContent=p>=3?'Montée, tournez la molette vers +':p<=-3?'Descente, tournez la molette vers −':'Plat, résistance normale'}
 function manuel(d){cible=L.max(0,L.min(60,cible+d));affiche()}
 $('plus').onclick=()=>manuel(2);$('moins').onclick=()=>manuel(-2);
-addEventListener('keydown',e=>{if(enRoute&&mode==='main'){if(e.key==='ArrowUp')manuel(2);if(e.key==='ArrowDown')manuel(-2)}});
+addEventListener('keydown',e=>{if(enRoute&&!pause&&mode==='main'){if(e.key==='ArrowUp')manuel(2);if(e.key==='ArrowDown')manuel(-2)}});
 $('aMan').onclick=()=>{if(!pretARouler())return;mode='main';cible=20;partir()};
 $('aBt').onclick=()=>connecter(false);$('bBt').onclick=()=>connecter(false);$('tous').onclick=()=>connecter(true);
 /* Choix du paysage pendant la balade : la route continue derrière */
@@ -587,7 +598,7 @@ function infos(){const m=navigator.userAgent.match(/Chrome\/(\d+)/),a=navigator.
 let t0=0,ta=0,lent=0,nT=0;const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function boucle(t){requestAnimationFrame(boucle);const brut=(t-t0)/1000,dt=L.min(1,brut);t0=t;
  if(enRoute){if(mode==='bt'&&Date.now()-dernier>4000){cible=0;if(cadence!==null)cadence=0;if(watts!==null)watts=0}
-  vit+=(cible-vit)*L.min(1,dt*1.8);if(cible===0&&vit<.4)vit=0;const m=vit/3.6*dt;if(!arrivee){metres+=m;if(vit>1)secs+=dt}pos+=m;suivre(dt);const av=trace?metres/trace.long:genre==='seance'?secs/choixS.total:genre==='libre'&&objMin?secs/objMin/60:0;$('avance').style.width=L.min(100,av*100)+'%'}
+  vit=pause?0:vit+(cible-vit)*L.min(1,dt*1.8);if(cible===0&&vit<.4)vit=0;const m=vit/3.6*dt;if(!arrivee){metres+=m;if(vit>1)secs+=dt}pos+=m;suivre(dt);const av=trace?metres/trace.long:genre==='seance'?secs/choixS.total:genre==='libre'&&objMin?secs/objMin/60:0;$('avance').style.width=L.min(100,av*100)+'%'}
  else if(!calme)pos+=2*dt;
  if(!film)peindre(ctx,W,H,DECORS[actif],F,pos,F.photo?100:85);
  if(enRoute&&t-ta>250){ta=t;affiche()}
