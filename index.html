@@ -668,7 +668,7 @@ let planZ=-1;function suivrePlan(){if(!trace||!trace.reel)return;const z=L.min(m
 function alleger(){const g={};base.balades.filter(b=>b.tr).sort((a,b)=>b.t-a.t).forEach(b=>{const k=b.p+(b.pc||'')+(b.fini?'f':'');const e=g[k]=g[k]||{n:0,best:meilleur(b.pc?reussis(b.pc,b.p).filter(x=>x.tr):[])};if(e.n++>=2&&b!==e.best)delete b.tr})}
 try{ranger(JSON.parse(localStorage.getItem(CLE+'.encours')))}catch(e){}
 /* ---------- Sauvegarde en ligne : chiffrée ici avec le code familial, l'hébergeur ne peut pas la lire ---------- */
-const NUAGE={projet:'',adresse:'https://firestore.googleapis.com'},ALPHA='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+const NUAGE={projet:'echappee-velo-caa49',adresse:'https://firestore.googleapis.com'},ALPHA='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const nuageOk=!!(NUAGE.projet&&!apercu&&window.crypto&&crypto.subtle);
 let nu=null,cles=null,envoi=false,minuterie=0;try{nu=JSON.parse(localStorage.getItem(CLE+'.nuage'))}catch(e){}
 const noterNu=()=>{try{nu?localStorage.setItem(CLE+'.nuage',JSON.stringify(nu)):localStorage.removeItem(CLE+'.nuage')}catch(e){}};
