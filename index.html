@@ -567,8 +567,17 @@ let bd=null;function ouvrirBd(){return bd||(bd=new Promise((ok,ko)=>{const r=ind
 const magasin=(m,f)=>ouvrirBd().then(b=>new Promise((ok,ko)=>{const t=b.transaction('videos',m),r=f(t.objectStore('videos'));t.oncomplete=()=>ok(r&&r.result);t.onerror=t.onabort=()=>ko(t.error)}));
 try{magasin('readonly',s=>s.getAll()).then(l=>{videos=l||[];if(moi)dessinerModes()}).catch(()=>{})}catch(e){}
 /* Balades YouTube : liens seulement, rien n'est copié. p : parties gardées en secondes, pd : durée de la vidéo pour laquelle elles ont été choisies */
-const ACH=[[30,98],[112,172],[577,715],[845,1415],[1605,1650],[2050,2165],[2475,2700],[3165,3220],[3265,3440],[3495,3650],[3685,3835],[3850,3905],[3985,4172],[4485,4600]],ACHD=4762;
-const PROPOSEES=[['Pzx9hk1UT1Y',"Lac d'Achensee, Autriche",20,4762,ACH,ACHD],['tmDn465M5VY',"Côte d'Azur, mer et collines",25,6923],['ewxeFr2YAIg',"Route côtière, de la France à l'Espagne",25,1801],['U8t6EBqLagM','Plage du Costa Rica au coucher du soleil',12,1133],['r1qkmwsby9Y','Bord de mer à Gold Coast, Australie',18,1834],['v30uG7yFf4g',"Lacs et rivières de l'Allgäu, Bavière",22,3648],['jvAmECiyiVg','Du barrage de Sylvenstein au lac de Tegernsee',22,6499],['sutryzdtxSE','Lac de Garde après la pluie',22,3968]].map(x=>Object.assign({id:'y-'+x[0],yt:x[0],nom:x[1],kmh:x[2],dur:x[3],pre:true},x[4]?{p:x[4],pd:x[5]}:{}));
+const PROPOSEES=[
+ ["Pzx9hk1UT1Y","Lac d'Achensee, Autriche",20,4762,[[30,98],[112,172],[577,715],[845,1415],[1605,1650],[2050,2165],[2475,2700],[3165,3220],[3265,3440],[3495,3650],[3685,3835],[3850,3905],[3985,4172],[4485,4600]]],
+ ["tmDn465M5VY","Côte d'Azur, corniche et collines",25,6923,[[1985,2345],[2430,2545],[2700,2860],[3100,3300],[3385,3620],[3710,3750],[4800,4990],[5240,5470],[5560,5740],[6380,6440],[6470,6700]]],
+ ["2x6aM_T2z7M","Forêts des Pays-Bas",22,3603,[[16,478],[1394,1508],[1995,2776],[3056,3138],[3202,3368],[3400,3570]]],
+ ["U8t6EBqLagM","Plage du Costa Rica au coucher du soleil",12,1133,[[18,1024],[1058,1128]]],
+ ["r1qkmwsby9Y","Bord de mer à Gold Coast, Australie",18,1834,[[40,410],[660,1060],[1445,1612],[1798,1832]]],
+ ["sutryzdtxSE","Lac de Garde après la pluie",22,3968,[[36,190],[675,750],[775,1125],[1175,1335],[1415,1690],[1730,2035],[2500,2690],[2715,2910],[2955,3050],[3080,3205],[3455,3490],[3575,3670],[3795,3960]]],
+ ["v30uG7yFf4g","Lacs et prairies de l'Allgäu, Bavière",22,3648,[[42,470],[500,910],[940,995],[1070,1490],[1535,2410],[2535,2670],[2950,3150],[3195,3455],[3535,3646]]],
+ ["jvAmECiyiVg","Forêts de l'Isar, vers Tegernsee",22,6499,[[85,590],[625,920],[940,1040],[1580,1820],[1850,2125],[2175,2745],[2870,3200],[3350,3410],[3430,3500]]],
+ ["ewxeFr2YAIg","Route côtière, de la France à l'Espagne",25,1801,[[8,205],[545,680],[960,1105],[1170,1205],[1235,1515],[1548,1672]]]
+].map(x=>Object.assign({id:'y-'+x[0],yt:x[0],nom:x[1],kmh:x[2],dur:x[3],pre:true},x[4]?{p:x[4],pd:x[3]}:{}));
 const totalP=p=>p.reduce((a,x)=>a+x[1]-x[0],0),partOk=p=>Array.isArray(p)&&p.length>0&&p.length<=60&&p.every((x,i)=>Array.isArray(x)&&x.length===2&&x[0]>=0&&x[1]>x[0]&&(!i||x[0]>=p[i-1][1]));
 const vidOk=x=>x&&x.id&&/^[\w-]{11}$/.test(x.yt)&&typeof x.nom==='string'&&x.kmh>=5&&x.kmh<=130;
 function vidPropre(x){const q={id:String(x.id),yt:x.yt,nom:x.nom.slice(0,40),kmh:+x.kmh,dur:+x.dur||0};if(partOk(x.p)){q.p=x.p;q.pd=+x.pd||0}return q}
@@ -580,7 +589,7 @@ function reglerVideo(v){vEd=v;$('vYt').hidden=!(v.neuf&&!v.blob);$('vLien').valu
 $('vLien').oninput=()=>{const i=idYt($('vLien').value);if(!i)return;fetch('https://www.youtube.com/oembed?format=json&url='+encodeURIComponent('https://www.youtube.com/watch?v='+i)).then(r=>{if(r.status===401||r.status===403)throw 1;return r.ok?r.json():null}).then(j=>{if(j&&j.title&&idYt($('vLien').value)===i&&(!$('vNom').value||$('vNom').value===nomAuto))$('vNom').value=nomAuto=j.title.slice(0,40)}).catch(e=>{if(e===1)$('vMsg').textContent='Cette vidéo ne peut pas être lue en dehors de YouTube. Choisissez-en une autre.'})};
 $('ficV').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const v=document.createElement('video'),u=URL.createObjectURL(f);v.preload='metadata';v.muted=true;
  const non=()=>{URL.revokeObjectURL(u);dire("La tablette ne sait pas lire cette vidéo. Filmez ou convertissez-la en MP4 (H.264), en 720p.",8000)};
- v.onerror=non;v.onloadedmetadata=()=>{if(!v.videoWidth||!(v.duration>0))return non();const d=v.duration;URL.revokeObjectURL(u);reglerVideo(Object.assign({id:uid(),nom:f.name.replace(/\.[^.]*$/,'').slice(0,40),kmh:30,dur:isFinite(d)?d:0,blob:f,neuf:true},L.abs(d-ACHD)<2?{nom:"Lac d'Achensee, Autriche",kmh:20,p:ACH,pd:ACHD}:{}))};v.src=u};
+ v.onerror=non;v.onloadedmetadata=()=>{if(!v.videoWidth||!(v.duration>0))return non();const d=v.duration,connue=PROPOSEES.find(x=>x.p&&L.abs(d-x.pd)<1.5);URL.revokeObjectURL(u);reglerVideo(Object.assign({id:uid(),nom:f.name.replace(/\.[^.]*$/,'').slice(0,40),kmh:30,dur:isFinite(d)?d:0,blob:f,neuf:true},connue?{nom:connue.nom.slice(0,40),kmh:connue.kmh,p:connue.p,pd:connue.pd}:{}))};v.src=u};
 $('fVideo').onsubmit=e=>{e.preventDefault();const n=$('vNom').value.trim(),k=+$('vKmh').value,v=vEd,p=lireParties($('vPart').value),y=v.neuf&&!v.blob?idYt($('vLien').value):v.yt;if(!v.blob&&!y)return $('vMsg').textContent='Collez le lien d\'une vidéo YouTube.';if(!n)return $('vMsg').textContent='Donnez un nom à la vidéo.';if(!(k>=5&&k<=130))return $('vMsg').textContent='Indiquez une vitesse entre 5 et 130 km/h.';
  if(p===false)return $('vMsg').textContent='Écrivez les parties dans l\'ordre, par exemple : 0:30-5:00, 12:00-20:00.';
  const change=JSON.stringify(p)!==JSON.stringify(v.p||null);
